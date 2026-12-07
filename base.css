@@ -1,0 +1,90 @@
+/* ============================================================
+   base.css — Shared design tokens, reset, and utilities
+   Used by: index.html, home.html
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans+JP:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page fade-in on load ── */
+body {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+/* ── Design tokens ── */
+:root {
+  --color-bg:     #E4E7ED;
+  --color-dark:   #141b41;
+  --color-accent: #8a9bb5;
+
+  --font-jp:   'IBM Plex Sans JP', sans-serif;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* ── Dark mode token overrides ── */
+[data-theme="dark"] {
+  --color-bg:   #141b41;
+  --color-dark: #E4E7ED;
+}
+
+/* ── Shared hover-invert utility ── */
+.hover-invert {
+  display: inline-block;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+.hover-invert:hover {
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+}
+
+/* ── Footer (shared) ── */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  padding: 20px 0 36px;
+}
+
+.footer-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--color-dark);
+  text-transform: uppercase;
+}
+
+.footer-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-dark);
+  text-decoration: none;
+  text-transform: uppercase;
+  display: inline-block;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.footer-link:hover {
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+}
+
+@media (max-width: 820px) {
+  footer {
+    padding: 32px 0 44px;
+  }
+}
