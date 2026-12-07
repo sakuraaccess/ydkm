@@ -1,0 +1,271 @@
+/* ============================================================
+   index.css — Styles specific to index.html
+   Requires: base.css
+   ============================================================ */
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-dark);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+/* ── Page layout ── */
+.page {
+  display: grid;
+  grid-template-columns: 80% 20%;
+  padding: 15vh 15vw 5vh 15vw;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header row ── */
+.header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+/* Title + toggle sit together, baseline-aligned */
+.title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* ── Theme toggle ── */
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  color: var(--color-dark);
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  display: block;
+}
+
+.theme-toggle .icon-sun  { display: none; }
+.theme-toggle .icon-moon { display: block; }
+
+[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+h1 {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 39px;
+  color: var(--color-dark);
+}
+
+.release-date {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 21px;
+  color: var(--color-dark);
+  white-space: nowrap;
+}
+
+/* ── Streaming links ── */
+.stream-row {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.stream-link {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--color-dark);
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.stream-link:hover {
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+}
+
+.more-section {
+  margin-top: 10vh;
+}
+
+h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--color-dark);
+  margin-bottom: 18px;
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  list-style: none;
+}
+
+.social-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.social-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-dark);
+  text-transform: uppercase;
+  width: 128px;
+  padding-right: 16px;
+}
+
+.social-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-dark);
+  text-decoration: none;
+  text-transform: uppercase;
+  display: inline-block;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.social-link:hover {
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+}
+
+.sakura-col {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20vh;
+  opacity: 100%;
+}
+
+.sakura-img {
+  width: 200%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  min-width: 300px;
+  transition: filter 0.3s ease;
+}
+
+[data-theme="dark"] .sakura-img {
+  filter: invert(1);
+}
+
+.sakura-mobile {
+  display: none;
+}
+
+/* footer rules live in base.css */
+
+/* ═══════════════════════════════
+   MOBILE  (≤ 820px)
+═══════════════════════════════ */
+@media (max-width: 820px) {
+
+  .page {
+    display: block;
+    padding: 10vh 10vw 5vh 10vw;
+    position: relative;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .release-date {
+    font-size: 0.9rem;
+  }
+
+  .stream-row {
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stream-link {
+    font-size: 24px;
+  }
+
+  .more-section {
+    position: relative;
+    margin-top: 10vh;
+    padding-bottom: 20px;
+  }
+
+  .more-title {
+    font-size: 21px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+
+  .social-list {
+    position: relative;
+    z-index: 1;
+    gap: 16px;
+  }
+
+  .social-label {
+    font-size: 1rem;
+    width: 110px;
+  }
+
+  .social-link {
+    font-size: 1rem;
+  }
+
+  .sakura-col {
+    display: none;
+  }
+
+  .sakura-mobile {
+    display: block;
+    position: absolute;
+    top: -20px;
+    right: -40px;
+    width: 55%;
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    transition: filter 0.3s ease;
+  }
+
+  [data-theme="dark"] .sakura-mobile {
+    filter: invert(1);
+  }
+
+  /* footer padding override in base.css */
+}
